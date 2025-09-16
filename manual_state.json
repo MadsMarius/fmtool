@@ -1,0 +1,41 @@
+{
+  "manual_slots": [
+    "GK",
+    "DL",
+    "DCL",
+    "DC",
+    "DCR",
+    "DR",
+    "DML",
+    "DM",
+    "DMR",
+    "ML",
+    "MCL"
+  ],
+  "manual_roles": [
+    "GK",
+    "FB",
+    "CD",
+    "CD",
+    "CD",
+    "FB",
+    "DM",
+    "DM",
+    "DM",
+    "W",
+    "CM"
+  ],
+  "manual_duties": [
+    "support",
+    "support",
+    "support",
+    "support",
+    "support",
+    "support",
+    "support",
+    "support",
+    "support",
+    "support",
+    "support"
+  ]
+}

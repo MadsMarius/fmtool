@@ -1,0 +1,584 @@
+
+gk_families:     # Goalkeeper family baseline
+  GK:                    
+    eligible_positions: ["GK"]
+    eligible_duties: ["D"]
+    side: ["C"]
+    foot_pref: null
+    foot_bonus_max: 0.00
+    base_weights:
+      reflexes:      0.28
+      handling:      0.20
+      one_on_ones:   0.20
+      kicking:       0.08
+      command_area:  0.10
+      aerial_reach:  0.10
+      throwing:      0.04
+
+
+  SK:                    # Sweeper Keeper family baseline
+    eligible_positions: ["GK"]
+    eligible_duties: ["A", "D", "S"]
+    side: ["C"]
+    foot_pref: null
+    foot_bonus_max: 0.00
+    base_weights:
+      reflexes:      0.25
+      handling:      0.16
+      one_on_ones:   0.18
+      kicking:       0.14
+      command_area:  0.08
+      aerial_reach:  0.08
+      throwing:      0.11
+
+cd_families:     # Central Defender family baseline
+  CD:
+    eligible_positions: ["D (CL)", "D (CR)", "D (C)"]
+    eligible_duties: ["D", "S", "C"]
+    side: ["L", "R", "C"]
+    foot_pref: "same"
+    foot_bonus_max: 0.06
+    base_weights:
+      tackling:     0.20
+      marking:      0.16
+      positioning:  0.12
+      heading:      0.12
+      jumping:      0.10
+      strength:     0.10
+      composure:    0.07
+      decisions:    0.05
+      acceleration: 0.04
+      pace:         0.04
+
+  NCB:  # No-Nonsense Centre-Back
+    eligible_positions: ["D (CL)", "D (CR)", "D (C)"]
+    eligible_duties: ["D", "S", "C"]
+    side: ["L", "R", "C"]
+    foot_pref: "same"
+    foot_bonus_max: 0.06
+    base_weights:
+      tackling:     0.22
+      marking:      0.18
+      heading:      0.14
+      jumping:      0.12
+      strength:     0.14
+      positioning:  0.10
+      acceleration: 0.05
+      pace:         0.05
+
+  BPD:
+    eligible_positions: ["D (CL)", "D (CR)", "D (C)"]
+    eligible_duties: ["D", "S", "C"]
+    side: ["L", "R", "C"]
+    foot_pref: "same"
+    foot_bonus_max: 0.06
+    base_weights:
+      tackling:     0.14
+      marking:      0.12
+      positioning:  0.10
+      heading:      0.08
+      jumping:      0.08
+      strength:     0.08
+      composure:    0.10
+      passing:      0.12
+      technique:    0.08
+      decisions:    0.10
+
+  WCB:
+    eligible_positions: ["D (CL)", "D (CR)"]
+    eligible_duties: ["D", "S", "A"]
+    side: ["L", "R"]
+    foot_pref: "same"
+    foot_bonus_max: 0.06
+    base_weights:
+      tackling:     0.14
+      marking:      0.12
+      positioning:  0.10
+      acceleration: 0.10
+      pace:         0.12
+      stamina:      0.12
+      crossing:     0.06
+      passing:      0.08
+      technique:    0.06
+
+fb_families:     # Full Back family baseline
+  FB:
+    eligible_positions: ["D (R)", "D (L)"]
+    eligible_duties: ["D", "S", "A", "AU"]
+    side: ["L", "R",]
+    foot_pref: "same"
+    foot_bonus_max: 0.06
+    base_weights:
+      pace:         0.14
+      acceleration: 0.12
+      tackling:     0.12
+      marking:      0.10
+      stamina:      0.10
+      crossing:     0.10
+      technique:    0.08
+      passing:      0.08
+      decisions:    0.06
+      work_rate:    0.10
+
+  WB:
+    eligible_positions: ["D (R)", "D (L)", "WB (R)", "WB (L)"]
+    eligible_duties: ["D", "S", "A", "AU"]
+    side: ["L", "R"]
+    foot_pref: "same"
+    foot_bonus_max: 0.06
+    base_weights:
+      pace:         0.16
+      acceleration: 0.14
+      stamina:      0.14
+      crossing:     0.14
+      tackling:     0.08
+      technique:    0.08
+      passing:      0.08
+      decisions:    0.06
+      work_rate:    0.12
+  
+  NFB:
+    eligible_positions: ["D (R)", "D (L)"]
+    eligible_duties: ["D"]
+    side: ["L", "R"]
+    foot_pref: "same"
+    foot_bonus_max: 0.06
+    base_weights:
+      tackling:     0.20
+      marking:      0.16
+      positioning:  0.14
+      strength:     0.12
+      jumping:      0.10
+      heading:      0.10
+      decisions:    0.08
+
+  CWB:
+    eligible_positions: ["D (R)", "D (L)", "WB (R)", "WB (L)"]
+    eligible_duties: ["S", "A"]
+    side: ["L", "R"]
+    foot_pref: "same"
+    foot_bonus_max: 0.06
+    base_weights:
+      pace:         0.18
+      acceleration: 0.16
+      stamina:      0.16
+      crossing:     0.14
+      dribbling:    0.12
+      technique:    0.10
+      passing:      0.08
+  
+  IWB:
+    eligible_positions: ["D (R)", "D (L)", "WB (R)", "WB (L)"]
+    eligible_duties: ["D", "S", "A", "AU"]
+    side: ["L", "R"]
+    foot_pref: "opposite"
+    foot_bonus_max: 0.06
+    base_weights:
+      positioning:  0.12
+      decisions:    0.12
+      passing:      0.14
+      technique:    0.12
+      composure:    0.08
+      acceleration: 0.10
+      pace:         0.08
+      stamina:      0.12
+      work_rate:    0.12
+
+  IFB:
+    eligible_positions: ["D (R)", "D (L)"]
+    eligible_duties: ["D"]
+    side: ["L", "R"]
+    foot_pref: "same"
+    foot_bonus_max: 0.06
+    base_weights:
+      positioning:  0.16
+      tackling:     0.16
+      passing:      0.10
+      technique:    0.08
+      decisions:    0.10
+      composure:    0.08
+      acceleration: 0.08
+      pace:         0.08
+      work_rate:    0.10
+
+dm_families:     # Deep Midfielder family baseline
+  DM:
+    eligible_positions: ["DM (C)", "DM (CL), DM (CR)"]
+    eligible_duties: ["D", "S"]
+    side: ["L", "R", "C"]
+    foot_pref: "same"
+    foot_bonus_max: 0.06
+    base_weights:
+      positioning:  0.16
+      tackling:     0.14
+      decisions:    0.12
+      anticipation: 0.10
+      passing:      0.10
+      technique:    0.08
+      strength:     0.08
+      composure:    0.08
+      vision:       0.07
+      work_rate:    0.07
+
+  DLP:
+    eligible_positions: ["DM (C)"]
+    eligible_duties: ["D", "S"]
+    side: ["C"]
+    foot_pref: "same"
+    foot_bonus_max: 0.06
+    base_weights:
+      passing:      0.18
+      vision:       0.16
+      decisions:    0.14
+      technique:    0.12
+      composure:    0.10
+      positioning:  0.12
+      anticipation: 0.08
+      work_rate:    0.10
+
+  A:  # Anchor
+    eligible_positions: ["DM (C)", "DM (CL), DM (CR)"]
+    eligible_duties: ["D"]
+    side: ["L", "R", "C"]
+    foot_pref: "same"
+    foot_bonus_max: 0.06
+    base_weights:
+      positioning:  0.20
+      tackling:     0.16
+      decisions:    0.12
+      anticipation: 0.10
+      strength:     0.10
+      composure:    0.08
+      work_rate:    0.08
+      passing:      0.08
+      vision:       0.08
+
+  HB:
+    eligible_positions: ["DM (C)", "DM (CL), DM (CR)"]
+    eligible_duties: ["D"]
+    side: ["L", "R", "C"]
+    foot_pref: "same"
+    foot_bonus_max: 0.06
+    base_weights:
+      positioning:  0.18
+      tackling:     0.16
+      decisions:    0.12
+      anticipation: 0.10
+      passing:      0.08
+      technique:    0.08
+      strength:     0.10
+      composure:    0.08
+
+  RGA: 
+    eligible_positions: ["DM (C)", "DM (CL), DM (CR)"]
+    eligible_duties: ["S"]
+    side: ["L", "R", "C"]
+    foot_pref: "same"
+    foot_bonus_max: 0.06
+    base_weights:
+      stamina:      0.16
+      work_rate:    0.16
+      passing:      0.12
+      technique:    0.10
+      decisions:    0.10
+      anticipation: 0.08
+      acceleration: 0.10
+      pace:         0.08
+
+  VOL:
+    eligible_positions: ["DM (R)", "DM (L)"]
+    eligible_duties: ["S", "A"]
+    side: ["L", "R"]
+    foot_pref: "same"
+    foot_bonus_max: 0.06
+    base_weights:
+      stamina:      0.18
+      work_rate:    0.16
+      acceleration: 0.12
+      pace:         0.12
+      technique:    0.10
+      passing:      0.10
+      decisions:    0.10
+
+m_families:     # Midfielder family baseline
+  CM:
+    eligible_positions: ["CM (C)", "CM (L)", "CM (R)"]
+    eligible_duties: ["D", "S", "A"]
+    side: ["L", "R", "C"]
+    foot_pref: "same"
+    foot_bonus_max: 0.06
+    base_weights:
+      stamina:      0.14
+      work_rate:    0.12
+      passing:      0.10
+      technique:    0.10
+      decisions:    0.10
+      anticipation: 0.08
+      acceleration: 0.08
+      pace:         0.08
+      first_touch:  0.10
+      composure:    0.10
+
+  BBM:
+    eligible_positions: ["CM (C)", "CM (L)", "CM (R)"]
+    eligible_duties: ["S"]
+    side: ["L", "R", "C"]
+    foot_pref: "same"
+    foot_bonus_max: 0.06
+    base_weights:
+      stamina:      0.18
+      work_rate:    0.14
+      acceleration: 0.12
+      pace:         0.12
+      technique:    0.08
+      passing:      0.08
+      decisions:    0.08
+      first_touch:  0.10
+      anticipation: 0.10
+
+  DLP:
+    eligible_positions: ["CM (C)"]
+    eligible_duties: ["S", "D"]
+    side: ["C"]
+    foot_pref: "same"
+    foot_bonus_max: 0.06
+    base_weights:
+      passing:      0.18
+      vision:       0.16
+      decisions:    0.14
+      technique:    0.12
+      composure:    0.10
+      first_touch:  0.10
+      anticipation: 0.10
+
+  MEZ:
+    eligible_positions: ["CM (L)", "CM (R)"]
+    eligible_duties: ["S", "A"]
+    side: ["L", "R"]
+    foot_pref: "same"
+    foot_bonus_max: 0.06
+    base_weights:
+      dribbling:    0.14
+      technique:    0.12
+      vision:       0.12
+      acceleration: 0.12
+      pace:         0.12
+      first_touch:  0.12
+      passing:      0.10
+      decisions:    0.06
+      work_rate:    0.10
+
+winger_families:     # Winger family baseline
+  W:                      # Winger family baseline
+    eligible_positions: ["AM (L)", "AM (R)", "M (L)", "M (R)"]
+    side: ["L", "R"]
+    foot_pref: "same"
+    foot_bonus_max: 0.06
+    base_weights:
+      acceleration: 0.18
+      pace:         0.18
+      dribbling:    0.18
+      crossing:     0.12
+      technique:    0.10
+      off_the_ball: 0.12
+      flair:        0.12
+
+  IF:                     # Inside Forward family baseline
+    eligible_positions: ["AM (L)", "AM (R)"]
+    side: ["L", "R"]
+    foot_pref: "opposite"
+    foot_bonus_max: 0.06
+    base_weights:
+      acceleration: 0.16
+      pace:         0.16
+      dribbling:    0.18
+      finishing:    0.16
+      technique:    0.10
+      off_the_ball: 0.12
+      flair:        0.12
+
+  IW:                     # Inverted Winger baseline
+    eligible_positions: ["AM (L)", "AM (R)", "M (L)", "M (R)"]
+    side: ["L", "R"]
+    foot_pref: "opposite"
+    foot_bonus_max: 0.06
+    base_weights:
+      acceleration: 0.16
+      pace:         0.16
+      dribbling:    0.16
+      crossing:     0.10
+      finishing:    0.10
+      technique:    0.12
+      off_the_ball: 0.10
+      flair:        0.10
+
+amc_families:    # Attacking Midfielder (central) family baseline
+  AM:
+    eligible_positions: ["AM (C)"]
+    eligible_duties: ["S", "A"]
+    side: ["C"]
+    foot_pref: "same"
+    foot_bonus_max: 0.06
+    base_weights:
+      acceleration: 0.16
+      pace:         0.14
+      dribbling:    0.14
+      first_touch:  0.12
+      technique:    0.12
+      decisions:    0.10
+      vision:       0.12
+      finishing:    0.10
+
+  AP:
+    eligible_positions: ["AM (C)"]
+    eligible_duties: ["S"]
+    side: ["C"]
+    foot_pref: "same"
+    foot_bonus_max: 0.06
+    base_weights:
+      vision:       0.18
+      passing:      0.16
+      technique:    0.14
+      first_touch:  0.12
+      decisions:    0.12
+      acceleration: 0.10
+      pace:         0.08
+      dribbling:    0.10
+
+  SS:
+    eligible_positions: ["AM (C)"]
+    eligible_duties: ["A"]
+    side: ["C"]
+    foot_pref: "same"
+    foot_bonus_max: 0.06
+    base_weights:
+      finishing:    0.16
+      acceleration: 0.16
+      off_the_ball: 0.12
+      first_touch:  0.10
+      technique:    0.10
+      decisions:    0.10
+      pace:         0.10
+      strength:     0.06
+      composure:    0.10
+
+  TREQ:
+    eligible_positions: ["AM (C)"]
+    eligible_duties: ["S"]
+    side: ["C"]
+    foot_pref: "same"
+    foot_bonus_max: 0.06
+    base_weights:
+      technique:    0.18
+      vision:       0.18
+      first_touch:  0.12
+      decisions:    0.12
+      passing:      0.14
+      acceleration: 0.08
+      pace:         0.08
+      composure:    0.10
+
+st_families:     # Striker family baseline
+  AF:
+    eligible_positions: ["ST (C)"]
+    eligible_duties: ["A"]
+    side: ["C"]
+    foot_pref: "same"
+    foot_bonus_max: 0.06
+    base_weights:
+      finishing:    0.20
+      composure:    0.15
+      acceleration: 0.12
+      pace:         0.12
+      first_touch:  0.10
+      heading:      0.08
+      jumping:      0.05
+      decisions:    0.08
+      strength:     0.10
+
+  PF:
+    eligible_positions: ["ST (C)"]
+    eligible_duties: ["S", "A"]
+    side: ["C"]
+    foot_pref: "same"
+    foot_bonus_max: 0.06
+    base_weights:
+      finishing:    0.14
+      work_rate:    0.16
+      acceleration: 0.14
+      pace:         0.12
+      decisions:    0.12
+      composure:    0.10
+      first_touch:  0.10
+      strength:     0.12
+
+  POACHER:
+    eligible_positions: ["ST (C)"]
+    eligible_duties: ["A"]
+    side: ["C"]
+    foot_pref: "same"
+    foot_bonus_max: 0.06
+    base_weights:
+      finishing:    0.24
+      acceleration: 0.16
+      off_the_ball: 0.12
+      first_touch:  0.12
+      composure:    0.10
+      pace:         0.12
+      decisions:    0.08
+
+  DLF:
+    eligible_positions: ["ST (C)"]
+    eligible_duties: ["S"]
+    side: ["C"]
+    foot_pref: "same"
+    foot_bonus_max: 0.06
+    base_weights:
+      finishing:    0.12
+      composure:    0.16
+      passing:      0.12
+      technique:    0.12
+      first_touch:  0.12
+      acceleration: 0.12
+      decisions:    0.12
+      strength:     0.12
+
+  TM:
+    eligible_positions: ["ST (C)"]
+    eligible_duties: ["S"]
+    side: ["C"]
+    foot_pref: "same"
+    foot_bonus_max: 0.06
+    base_weights:
+      strength:     0.20
+      heading:      0.16
+      jumping:      0.16
+      finishing:    0.10
+      composure:    0.08
+      first_touch:  0.08
+      decisions:    0.08
+      acceleration: 0.07
+      pace:         0.07
+
+duties:     # duty-specific changes applied to base
+  A:                     # Attack
+    weight_changes:
+      finishing:    +0.06
+      off_the_ball: +0.02
+      crossing:     -0.02
+      work_rate:    -0.02
+
+  S:                     # Support
+    weight_changes:
+      passing:      +0.04
+      vision:       +0.03
+      crossing:     +0.02
+      finishing:    -0.03
+
+  D:                     # Defend 
+    weight_changes:
+      work_rate:    +0.05
+      tackling:     +0.04
+      positioning:  +0.03
+      dribbling:    -0.04
+      flair:        -0.03
