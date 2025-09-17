@@ -912,6 +912,37 @@ def main() -> None:
                 if st.button("Tilbakestill XI"):
                     st.session_state.pop("manual_assignments", None)
                     st.session_state.pop("manual_used", None)
+            with cgen3:
+                if HAS_MADSBALL and st.button("Autofyll MadsBall 4-2-3-1"):
+                    target_slots = ["GK","DL","DCL","DCR","DR","DML","DMR","AML","AMC","AMR","ST"]
+                    slot_to_role_map = {
+                        "GK": ("SK", "support"),
+                        "DL": ("WB", "support"),
+                        "DR": ("FB", "support"),
+                        "DCL": ("CD", "defend"),
+                        "DCR": ("CD", "defend"),
+                        "DML": ("DLP", "defend"),
+                        "DMR": ("DM", "support"),
+                        "AML": ("IF", "attack"),
+                        "AMC": ("AM", "support"),
+                        "AMR": ("W", "attack"),
+                        "ST": ("DLF", "support"),
+                    }
+                    new_roles = []
+                    new_duties = []
+                    for s in target_slots:
+                        r, d = slot_to_role_map.get(s, ("", "support"))
+                        new_roles.append(r)
+                        new_duties.append(d)
+                    st.session_state["manual_slots"] = target_slots
+                    st.session_state["manual_roles"] = new_roles
+                    st.session_state["manual_duties"] = new_duties
+                    # Persist valg
+                    if uid:
+                        save_prefs_supabase(uid, target_slots, new_roles, new_duties)
+                    else:
+                        save_persisted_manual(target_slots, new_roles, new_duties)
+                    st.rerun()
             # Viser generert XI hvis tilgjengelig
             # Ingen direkte tabell her; vises under Startellever og Benk
         else:
@@ -988,7 +1019,7 @@ def main() -> None:
             ])
             st.dataframe(df_xi, use_container_width=True, hide_index=True)
         elif is_manual:
-            st.info("Blank start: velg posisjon, rolle og duty i venstre kolonne, og trykk ‘Generer XI fra valg’.")
+            st.info("Blank start: velg posisjon, rolle og duty i venstre kolonne, og trykk 'Generer XI fra valg'.")
         else:
             # Vis og la bruker endre valgt rolle pr. posisjon
             df_xi = pd.DataFrame([
