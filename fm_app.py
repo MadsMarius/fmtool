@@ -26,6 +26,17 @@ except Exception:  # lib ikke installert – lag fallback
         st.plotly_chart(fig, use_container_width=True, config={"displayModeBar": False})
         return []
 
+# Valgfri MadsBall-modul (rollevekting og scoring)
+try:
+    from madsball_role_config import (
+        stat_mapping as MB_ROLE_WEIGHTS,
+        role_aliases as MB_ROLE_ALIASES,
+        score_player as mb_score_player,
+    )
+    HAS_MADSBALL = True
+except Exception:
+    HAS_MADSBALL = False
+
 
 @st.cache_data(show_spinner=False)
 def load_html_file(file_bytes: bytes) -> BeautifulSoup:
@@ -913,6 +924,44 @@ def main() -> None:
         if st.checkbox("Vis råposisjoner og navn"):
             df_players = pd.DataFrame([{ "Navn": p["name"], "Posisjoner": p["position"] } for p in players])
             st.dataframe(df_players, use_container_width=True, hide_index=True)
+
+        # MadsBall-seksjon
+        st.subheader("MadsBall score (4-2-3-1)")
+        if not HAS_MADSBALL:
+            st.info("MadsBall-modul ikke tilgjengelig.")
+        else:
+            # Rollevalg: aliaser + eksplisitte nøkler
+            mb_roles_all = sorted(set(list(MB_ROLE_WEIGHTS.keys()) + list(MB_ROLE_ALIASES.keys())))
+            sel_role = st.selectbox("Velg MadsBall-rolle", mb_roles_all, index=mb_roles_all.index("RW") if "RW" in mb_roles_all else 0)
+            top_n = st.slider("Vis topp N", 1, min(50, len(players)), 10)
+            # Map rolle → slot for eligibility
+            role_key = MB_ROLE_ALIASES.get(sel_role, sel_role)
+            MB_ROLE_TO_SLOT: Dict[str, str] = {
+                "GK:SK-S": "GK",
+                "RB:FB-S": "DR",
+                "RCB:CD-D": "DCR",
+                "LCB:CD-C": "DCL",
+                "LB:WB-S": "DL",
+                "DMR:BWM-S": "DMR",
+                "DML:DLP-D": "DML",
+                "RW:W-A": "AMR",
+                "CAM:AM-S": "AMC",
+                "LW:IF-A": "AML",
+                "ST:CF-S": "ST",
+                "ST:AF-A": "ST",
+            }
+            slot_for_role = MB_ROLE_TO_SLOT.get(role_key)
+            eligible = [p for p in players if (slot_for_role and is_eligible(p.get("position", ""), slot_for_role))]
+            scored = [
+                {
+                    "Spiller": p["name"],
+                    "Pos": p.get("position", ""),
+                    "Score": mb_score_player(p.get("attributes", {}), sel_role),
+                }
+                for p in eligible
+            ]
+            scored.sort(key=lambda x: x["Score"], reverse=True)
+            st.dataframe(pd.DataFrame(scored[:top_n]), use_container_width=True, hide_index=True)
 
     col1, col2 = st.columns(2)
     with col1:
