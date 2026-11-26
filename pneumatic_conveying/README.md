@@ -6,6 +6,9 @@ frozen healthy baseline. On top of those it provides pot-level deterioration ana
 control, degradation rates, a transparent health index, anomaly detection, a leakage-safe forecasting
 comparison and a historical backtest.
 
+**New here? Start with [`HOW_TO_USE.md`](HOW_TO_USE.md)**: setup, adding data, reading the results,
+routine monitoring, recording maintenance and troubleshooting.
+
 The notebook `pneumatic_conveying_analysis.ipynb` (sections 00–25) explains for every step *what* is
 done, *why*, *how*, *how to interpret it*, its *limitations* and which *engineering decisions* it
 supports.
