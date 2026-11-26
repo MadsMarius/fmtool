@@ -1,0 +1,8 @@
+# Industrial SCADA data and everything derived from it stay local.
+data/
+outputs/
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/

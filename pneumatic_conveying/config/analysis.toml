@@ -1,0 +1,92 @@
+# =============================================================================
+# Analysis parameters
+# =============================================================================
+
+[general]
+random_seed = 20260322
+output_dir = "outputs"
+figure_dpi = 130
+# Gaps longer than this (hours) are drawn as breaks in time-series plots.
+plot_gap_hours = 4.0
+
+[baseline]
+# Baseline windows compared in section 13, measured from the reference anchor
+# (a verified maintenance event, or the start of the data as a fallback).
+window_days = [3, 7, 14]
+window_cycles = [16, 24]
+# Window used as the frozen healthy reference for monitoring:
+# "days:<n>" or "cycles:<n>".
+selected_window = "cycles:16"
+# Fewer comparable cycles than this -> baseline flagged as insufficient.
+min_cycles = 12
+# Days to skip after maintenance before the baseline starts (settling).
+settling_days = 0.0
+# When no maintenance event lies within the data coverage, fall back to the
+# first cycles of the data and label the baseline PROVISIONAL.
+allow_provisional_baseline = true
+
+[statistics]
+bootstrap_resamples = 10000
+confidence_level = 0.95
+# Block length for the moving-block bootstrap; "auto" = ceil(n^(1/3)).
+block_length = "auto"
+acf_max_lag = 16
+fdr_method = "holm"
+
+[maintenance]
+before_days = 7.0
+after_days = 7.0
+min_cycles_each_side = 5
+# Sustained-deterioration rule: rolling median over `deterioration_window`
+# comparable cycles above the post-maintenance baseline P90.
+deterioration_window = 8
+
+[spc]
+monitoring_windows_cycles = [8, 24, 56]
+monitoring_windows_calendar = ["1d", "3d", "7d"]
+robust_z_threshold = 3.5
+iqr_k = 1.5
+ewma_lambda = 0.2
+ewma_L = 2.86
+cusum_k = 0.5
+cusum_h = 5.0
+changepoint_min_segment = 6
+changepoint_penalty_factor = 3.0
+
+[pot_analysis]
+# "Current" condition = the most recent N comparable cycles (8 cycles ~ 1 day).
+current_window_cycles = 16
+alpha = 0.05
+# A pot shift is "supported" when it exceeds this many seconds AND the block
+# bootstrap CI excludes zero AND the Holm-adjusted Mann-Whitney p < alpha.
+min_practical_change_s = 5.0
+abnormal_event_robust_z = 3.5
+
+[degradation]
+hac_maxlags = 8
+rolling_window_cycles = 24
+
+[health_index]
+# Component weights (renormalized to sum to 1).
+w_level = 0.30
+w_ewma = 0.15
+w_pots = 0.20
+w_abnormal = 0.10
+w_variability = 0.10
+w_incomplete = 0.15
+# Deviation (in robust baseline sigmas) that maps to full stress (1.0).
+level_full_stress_sigmas = 4.0
+variability_full_stress_ratio = 2.0
+rolling_window_cycles = 8
+
+[modelling]
+train_fraction = 0.6
+validation_fraction = 0.2
+min_positive_labels = 8
+min_train_rows = 24
+
+[backtest]
+simulations = 300
+drift_seconds_per_day = [0.0, 20.0, 40.0, 80.0]
+step_seconds = [60.0, 120.0]
+simulated_cycles = 80

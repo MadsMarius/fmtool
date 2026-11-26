@@ -1,0 +1,16 @@
+# Pneumatic conveying analysis - tested with Python 3.13 (requires >= 3.11)
+polars>=2.2,<3
+pyarrow>=26.0
+numpy>=2.5,<3
+scipy>=1.18
+scikit-learn>=1.9
+statsmodels>=0.15
+matplotlib>=3.11
+# Notebook runtime (VS Code Jupyter)
+ipykernel>=7.4
+jupyter>=1.1
+nbformat>=5.10
+nbclient>=0.11
+# Validation and linting
+pytest>=9.0
+ruff>=0.17

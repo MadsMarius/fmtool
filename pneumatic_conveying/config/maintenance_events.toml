@@ -1,0 +1,41 @@
+# =============================================================================
+# Maintenance event history
+# =============================================================================
+# One [[events]] entry per maintenance intervention. The notebook checks every
+# event against the data coverage before analyzing it and reports events that
+# fall outside the available data instead of silently skipping them.
+# =============================================================================
+
+[[events]]
+event_id = "M-2026-03-22-A001_A015"
+line_id = "A001_A015"
+timestamp = 2026-03-22T00:00:00
+time_of_day_known = false          # only the date is known
+affected_pots = []                 # [] = whole line / unknown
+affected_sections = []
+maintenance_type = "pipe_cleaning"
+cleaning_or_replacement = "cleaning"
+notes = "Known pipe cleaning date from the project brief."
+effectiveness_verified = false
+# Initial post-cleaning reference period (inclusive dates) from the brief.
+reference_period_start = 2026-03-24T00:00:00
+reference_period_end = 2026-03-28T23:59:59
+
+# -----------------------------------------------------------------------------
+# External reference values (NOT measured in the available data)
+# -----------------------------------------------------------------------------
+# Results of a previous exploratory analysis quoted in the project brief. They
+# are used only for an explicitly labelled, unverified sensitivity comparison
+# (section 19) and as targets to reproduce once the March 2026 exports are
+# added to data/raw. They are never used as a monitoring baseline.
+
+[external_reference.A001_A015]
+source = "Previous exploratory analysis quoted in the project brief"
+verified = false
+maintenance_event_id = "M-2026-03-22-A001_A015"
+pre_maintenance_median_total_min = 60.98
+pre_maintenance_complete_cycles = 12
+post_maintenance_median_total_min = 54.16
+post_maintenance_complete_cycles = 30
+later_median_total_min = 57.16
+later_complete_cycles = 80

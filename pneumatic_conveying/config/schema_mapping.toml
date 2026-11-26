@@ -1,0 +1,88 @@
+# =============================================================================
+# Schema mapping: raw SCADA export  ->  standardized internal column names
+# =============================================================================
+# Every standardized name on the left is used by the analysis code.
+# The value on the right is the column name exactly as it appears in the raw
+# export. Use an empty string ("") when the measurement is NOT available.
+#
+# Nothing here is guessed silently: notebook section 04 profiles the raw data,
+# prints automatic suggestions and compares them against this file. If a
+# required column is missing or empty the pipeline stops with an explicit
+# error instead of guessing.
+#
+# The current values were verified against the exports DPS_*_EXPORT_*.csv
+# (October 2026) in notebook sections 04 and 05.
+# =============================================================================
+
+[file_discovery]
+# Directory with raw exports, relative to the project root (Windows paths work,
+# e.g. "D:\\SCADA\\exports" - use double backslashes or forward slashes).
+raw_data_dir = "data/raw"
+patterns = ["*.csv", "*.parquet"]
+recursive = true
+# Optional regex with a named group "group" that extracts an export group
+# (e.g. the dense-phase station DPS_1) from the file name. "" disables it.
+export_group_regex = "^(?P<group>DPS_\\d+)_EXPORT_"
+
+[csv]
+# "auto" sniffs the delimiter from the header line; otherwise give e.g. ";".
+delimiter = "auto"
+decimal_separator = ","
+encoding = "utf8"
+quote_char = '"'
+
+[columns]
+# --- identifiers ------------------------------------------------------------
+event_id = "ID"                    # export row counter (restarts per file!)
+source_id = "FEED_FROM"            # sending vessel / feeder
+source_index = "FEED_FROM_IDX"     # PLC index of the sending vessel
+pot_id = "FEED_TO"                 # receiving pot, or FILL / VENT vessel ops
+pot_index = "FEED_TO_IDX"          # PLC index of the destination
+section_id = "SECTI"               # PLC conveying section (e.g. A1AL, A1FL)
+section_index = "SECTI_IDX"
+cycle_id = ""                      # explicit PLC cycle identifier: not present
+# --- timestamps -------------------------------------------------------------
+scada_date = "SCADA_DATE"          # SCADA logging date (local time)
+scada_time = "SCADA_TIME"          # SCADA logging time (local time)
+utc_timestamp = "LastAccess[UTC]"  # logging timestamp in UTC
+start_date = "STR_DATE"            # encoded start date
+start_time = "STR_TIME"            # encoded start time of day
+end_date = ""                      # no explicit end date in these exports
+end_time = "EN_TIME"               # encoded end time of day
+# --- measurements -----------------------------------------------------------
+conveying_minutes = "CONV_TIME"    # actual conveying duration
+forced_flag = "FORC"               # PLC flag, meaning not documented
+nofu_flag = "NOFU"                 # PLC flag, meaning not documented
+event_status = ""                  # no explicit status/result column
+material_type = ""                 # not available
+material_quantity = ""             # not available
+pressure = ""                      # not available
+venting_measurement = ""           # not available
+
+[required]
+# Standardized columns without which the pipeline cannot run.
+columns = ["source_id", "pot_id", "start_time", "end_time", "conveying_minutes"]
+
+[timestamps]
+# Encodings verified in notebook section 05 (see diagnostics there).
+# start_date_encoding: "days_since_epoch" | "date_string"
+start_date_encoding = "days_since_epoch"
+start_date_epoch = "1990-01-01"
+# time_of_day_encoding: "ms_since_midnight" | "s_since_midnight" | "time_string"
+time_of_day_encoding = "ms_since_midnight"
+scada_date_format = "%d.%m.%Y"
+scada_time_format = "%H:%M:%S"
+utc_timestamp_format = "%d.%m.%Y %H.%M.%S"
+# Unit of conveying_minutes: "minutes" | "seconds"
+conveying_duration_unit = "minutes"
+# Events whose start-to-end elapsed time exceeds this are flagged, because an
+# end time without an end date cannot represent events longer than 24 h.
+max_plausible_elapsed_hours = 6.0
+# SCADA logs an event shortly after it ends. Allowed clock disagreement (s).
+scada_lag_tolerance_s = 1.5
+
+[identifiers]
+# Destinations that are vessel operations rather than receiving pots.
+non_pot_destinations = ["FILL", "VENT"]
+pot_id_regex = "^[A-Z]\\d{3}$"
+source_id_regex = "^\\d{4}$"

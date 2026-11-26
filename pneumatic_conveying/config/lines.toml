@@ -1,0 +1,63 @@
+# =============================================================================
+# Conveying line configuration
+# =============================================================================
+# One [lines.<line_id>] table per conveying line. To analyze another line, add
+# a table here and set `active_line` - no notebook code needs to change.
+# Notebook section 07 prints data-driven candidate lines (source + section +
+# observed pot order) that can be copied into this file once an engineer has
+# confirmed them.
+#
+# Unknown physical information is left empty rather than invented.
+# =============================================================================
+
+active_line = "A001_A015"
+
+[lines.A001_A015]
+description = "Alumina line from sending vessel 1100 to pots A001-A015"
+export_group = "DPS_1"                 # files DPS_1_EXPORT_*.csv
+source_ids = ["1100"]                  # target sending vessel(s)
+excluded_source_ids = ["1700"]         # alternative material - excluded
+# Sections observed for 1100 -> A001..A015. Events of the target source to
+# other sections would be flagged. Leave [] to accept any section.
+section_ids = ["A1AL"]
+allowed_material_types = []            # no material column in the exports
+# Expected conveying order (first conveyed first). Normal order: A015 -> A001.
+expected_order = [
+  "A015", "A014", "A013", "A012", "A011",
+  "A010", "A009", "A008", "A007", "A006",
+  "A005", "A004", "A003", "A002", "A001",
+]
+# Physical position along the main pipe, closest to the vessel first.
+# A015 is closest to the sending vessel; A001 is furthest away.
+pots_closest_to_furthest = [
+  "A015", "A014", "A013", "A012", "A011",
+  "A010", "A009", "A008", "A007", "A006",
+  "A005", "A004", "A003", "A002", "A001",
+]
+# Conveying distance per pot in metres. Unknown -> empty table.
+distances_m = {}
+# Shared pipe sections, e.g. { name = "branch_1", pots = ["A015", "A014"] }.
+# Unknown -> empty list. Localization then uses physical rank only.
+shared_pipe_sections = []
+
+[lines.A001_A015.schedule]
+expected_cycle_interval_hours = 3.0
+expected_cycles_per_day = 8
+# Any timestamp at which a scheduled cycle starts; the grid repeats every
+# interval. Brief: "approximately six minutes past every third hour".
+# Validated against the data in notebook section 08.
+reference_cycle_start = 2026-01-01T00:06:00
+# An event that starts up to this many minutes BEFORE a scheduled start is
+# still assigned to that cycle (handles slightly early starts).
+lead_tolerance_minutes = 30.0
+# Cycles whose first conveying starts later than this after the scheduled
+# start are flagged as delayed.
+delayed_start_minutes = 15.0
+
+[lines.A001_A015.cycle_rules]
+# "schedule" | "inactivity" | "sequence" | "plc_cycle_id"
+ownership_method = "schedule"
+# Inactivity threshold (minutes) for the inactivity segmentation; "auto"
+# derives it from the gap distribution (notebook section 08).
+inactivity_threshold_minutes = "auto"
+expected_pots_per_cycle = 15
